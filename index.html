@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="StockSim - 专业级股票模拟交易游戏，实时行情、真实体验！">
+    <meta name="theme-color" content="#0a0e17">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <title>StockSim - 模拟股票交易游戏</title>
+    <link rel="stylesheet" href="css/style.css?v=2026053002">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-cash, .user-total {
+            font-size: 13px;
+            color: var(--color-text-dim);
+        }
+
+        .user-cash span, .user-total span {
+            color: var(--color-text);
+            font-family: var(--font-mono);
+        }
+
+        @media (max-width: 768px) {
+            .user-cash, .user-total {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="landing-screen" class="landing-screen">
+        <div class="landing-content">
+            <div class="landing-icon-container" id="landing-icon">
+                <img src="/icon.svg" alt="StockSim" class="landing-icon-svg">
+            </div>
+            <h1 class="landing-title">StockSim</h1>
+            <p class="landing-subtitle">专业级股票模拟交易游戏</p>
+            <button class="landing-start-btn" id="start-game-btn">
+                <span class="btn-icon">🎮</span>
+                <span>开始游戏</span>
+            </button>
+            <p class="landing-hint">点击上方图标或按钮开始您的投资之旅</p>
+        </div>
+    </div>
+
+    <div id="app" class="app-hidden">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">📈</div>
+                <span>StockSim</span>
+            </div>
+
+            <div class="header-center">
+                <button class="market-btn active" data-market="all">全部</button>
+                <button class="market-btn" data-market="A股">A股</button>
+                <button class="market-btn" data-market="港股">港股</button>
+                <button class="market-btn" data-market="美股">美股</button>
+            </div>
+
+            <div class="header-right">
+                <div class="current-date" id="current-date"></div>
+                <button class="next-day-btn" id="next-day-btn">进入下一天</button>
+                <button class="news-btn" id="news-btn">
+                    📰 资讯
+                    <span class="news-badge" id="news-badge">0</span>
+                </button>
+                <button class="share-btn" id="share-btn" data-share>
+                    📤 分享
+                </button>
+                <div class="user-cash">可用: <span id="user-cash">¥0.00</span></div>
+                <div class="user-total">总资产: <span id="user-total">¥0.00</span></div>
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="user-name">投资者</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <aside class="sidebar"></aside>
+
+            <main class="main-content">
+                <div class="content-area"></div>
+            </main>
+        </div>
+
+        <nav class="mobile-nav">
+            <div class="mobile-nav-items"></div>
+        </nav>
+    </div>
+
+    <script src="js/stockData.js?v=2026053006"></script>
+    <script src="js/indicators.js?v=2026052910"></script>
+    <script src="js/news.js?v=2026052910"></script>
+    <script src="js/storage.js?v=2026053002"></script>
+    <script src="js/trading.js?v=2026053002"></script>
+    <script src="js/chart.js?v=2026053006"></script>
+    <script src="js/archiver.js?v=2026052910"></script>
+    <script src="js/share.js?v=2026053001"></script>
+    <script src="js/app.js?v=2026053003"></script>
+</body>
+</html>
